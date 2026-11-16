@@ -600,7 +600,7 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Work / decorative project illustrations */
+/* Work / real project screenshots */
 .work-section {
   border-bottom: 1px solid var(--border);
 }
@@ -626,6 +626,29 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.project-visual.project-screenshot {
+  padding: 0;
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+.project-screenshot-image {
+  object-fit: contain;
+  background: #111815;
+}
+.project-preview-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-foreground);
+}
+.project-preview-pending strong {
+  color: var(--foreground);
+  font-size: 22px;
+}
+.project-preview-pending > span {
+  font-size: 14px;
 }
 .project-open {
   position: absolute;

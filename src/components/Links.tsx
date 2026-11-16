@@ -1,12 +1,8 @@
+import Image from "next/image";
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
-  BracketsCurlyIcon,
-  CalendarBlankIcon,
   CodeIcon,
   GlobeIcon,
-  LightningIcon,
-  MapPinIcon,
 } from "@phosphor-icons/react/ssr";
 
 const projects = [
@@ -14,7 +10,8 @@ const projects = [
     name: "API Tools",
     category: "DEVELOPER PLATFORM",
     role: "Frontend engineering",
-    kind: "api",
+    screenshot: undefined,
+    screenshotAlt: "",
     description:
       "Making infrastructure a little more approachable. A clear, developer-focused interface for DNS intelligence, UPI utilities, and API documentation.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -25,122 +22,28 @@ const projects = [
     name: "Dev Events",
     category: "EVENT MANAGEMENT",
     role: "Full-stack development",
-    kind: "events",
+    screenshot: undefined,
+    screenshotAlt: "",
     description:
       "Connecting developers through experiences. A full-stack platform for discovering events, managing registrations, and finding what’s happening next.",
     stack: ["Next.js", "TypeScript", "MongoDB", "Cloudinary"],
     demo: "https://dev-events-swart.vercel.app/",
     github: "https://github.com/piyush-sagar/dev-events",
   },
+  {
+    name: "Automata Studio",
+    category: "INTERACTIVE LEARNING",
+    role: "Frontend engineering",
+    screenshot: "/projects/automata-studio.jpg",
+    screenshotAlt:
+      "Automata Studio editor showing the Contains 101 DFA, machine properties, and an accepted simulation.",
+    description:
+      "Bringing computation theory to life. An interactive laboratory for building finite automata, pushdown automata, and Turing machines, with step-by-step simulation and algorithm exploration.",
+    stack: ["Next.js", "React", "React Flow"],
+    demo: "https://automata.piyush.tech/editor",
+    github: undefined,
+  },
 ];
-
-function ProjectVisual({ kind }: { kind: string }) {
-  if (kind === "api")
-    return (
-      <div className="project-visual api-visual" aria-hidden="true">
-        <div className="visual-grid" />
-        <div className="api-window">
-          <div className="window-bar">
-            <span className="window-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>api.tools / playground</span>
-            <BracketsCurlyIcon size={14} />
-          </div>
-          <div className="api-window-body">
-            <div className="api-window-label">
-              <span>THE DEVELOPER’S TOOLKIT</span>
-              <LightningIcon weight="fill" size={18} />
-            </div>
-            <div className="api-preview-title">
-              Less friction.
-              <br />
-              <span>More building.</span>
-            </div>
-            <div className="endpoint">
-              <span>GET</span>
-              <code>/v1/dns/lookup</code>
-              <ArrowRightIcon size={16} />
-            </div>
-            <div className="code-preview">
-              <p>
-                <span>{"{"}</span>
-              </p>
-              <p>
-                &nbsp;&nbsp;{'"domain": '}
-                <em>{'"example.com"'}</em>,
-              </p>
-              <p>
-                &nbsp;&nbsp;{'"type": '}
-                <em>{'"A"'}</em>,
-              </p>
-              <p>
-                &nbsp;&nbsp;{'"status": '}
-                <em>{'"success"'}</em>
-              </p>
-              <p>
-                <span>{"}"}</span>
-              </p>
-            </div>
-          </div>
-        </div>
-        <span className="visual-caption">
-          APIs. DOCUMENTATION. POSSIBILITIES.
-        </span>
-      </div>
-    );
-  return (
-    <div className="project-visual events-visual" aria-hidden="true">
-      <div className="event-orbit orbit-one" />
-      <div className="event-orbit orbit-two" />
-      <div className="events-window">
-        <div className="events-preview-nav">
-          <span>
-            <span className="event-logo">d.</span>dev events
-          </span>
-          <span>
-            Discover <ArrowUpRightIcon size={13} />
-          </span>
-        </div>
-        <div className="events-preview-title">
-          Find your people.
-          <br />
-          <span>Build what’s next.</span>
-        </div>
-        <p className="events-preview-description">
-          Good ideas start with great connections.
-        </p>
-        <div className="event-ticket">
-          <div className="event-ticket-art">
-            <CodeIcon size={34} weight="bold" />
-            <span>
-              LET’S
-              <br />
-              BUILD.
-            </span>
-            <span className="event-ticket-star">✳</span>
-          </div>
-          <div className="event-ticket-detail">
-            <span className="event-category">COMMUNITY & CODE</span>
-            <strong>Developer Meetup</strong>
-            <span>
-              <CalendarBlankIcon size={12} /> Learn. Connect. Create.
-            </span>
-            <span>
-              <MapPinIcon size={12} /> Wherever ideas happen
-            </span>
-          </div>
-          <ArrowUpRightIcon className="ticket-arrow" size={21} />
-        </div>
-      </div>
-      <span className="visual-caption">
-        A SPACE FOR THE DEVELOPER COMMUNITY.
-      </span>
-    </div>
-  );
-}
 
 export default function Links() {
   return (
@@ -182,7 +85,23 @@ export default function Links() {
               className="project-visual-link"
               aria-label={`Visit ${project.name} live site (opens in a new tab)`}
             >
-              <ProjectVisual kind={project.kind} />
+              <div className="project-visual project-screenshot">
+                {project.screenshot ? (
+                  <Image
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    fill
+                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 50vw, 568px"
+                    className="project-screenshot-image"
+                  />
+                ) : (
+                  <div className="project-preview-pending">
+                    <GlobeIcon size={32} aria-hidden="true" />
+                    <strong>{project.name}</strong>
+                    <span>Screenshot coming soon</span>
+                  </div>
+                )}
+              </div>
               <span className="project-open">
                 <ArrowUpRightIcon size={22} aria-hidden="true" />
               </span>
