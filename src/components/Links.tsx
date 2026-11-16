@@ -10,8 +10,9 @@ const projects = [
     name: "API Tools",
     category: "DEVELOPER PLATFORM",
     role: "Frontend engineering",
-    screenshot: undefined,
-    screenshotAlt: "",
+    screenshot: "/projects/api-tools.png",
+    screenshotAlt:
+      "API Tools homepage with DNS intelligence, UPI validation, and QR code APIs.",
     description:
       "Making infrastructure a little more approachable. A clear, developer-focused interface for DNS intelligence, UPI utilities, and API documentation.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
