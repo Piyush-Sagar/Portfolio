@@ -23,8 +23,9 @@ const projects = [
     name: "Dev Events",
     category: "EVENT MANAGEMENT",
     role: "Full-stack development",
-    screenshot: undefined,
-    screenshotAlt: "",
+    screenshot: "/projects/dev-events.png",
+    screenshotAlt:
+      "DevEvents homepage with developer event discovery and filters for location, date, and event format.",
     description:
       "Connecting developers through experiences. A full-stack platform for discovering events, managing registrations, and finding what’s happening next.",
     stack: ["Next.js", "TypeScript", "MongoDB", "Cloudinary"],
@@ -35,9 +36,9 @@ const projects = [
     name: "Automata Studio",
     category: "INTERACTIVE LEARNING",
     role: "Frontend engineering",
-    screenshot: "/projects/automata-studio.jpg",
+    screenshot: "/projects/automata-studio.png",
     screenshotAlt:
-      "Automata Studio editor showing the Contains 101 DFA, machine properties, and an accepted simulation.",
+      "Automata Studio editor showing the Equal zeros and ones pushdown automaton, machine properties, and simulation controls.",
     description:
       "Bringing computation theory to life. An interactive laboratory for building finite automata, pushdown automata, and Turing machines, with step-by-step simulation and algorithm exploration.",
     stack: ["Next.js", "React", "React Flow"],
@@ -87,21 +88,13 @@ export default function Links() {
               aria-label={`Visit ${project.name} live site (opens in a new tab)`}
             >
               <div className="project-visual project-screenshot">
-                {project.screenshot ? (
-                  <Image
-                    src={project.screenshot}
-                    alt={project.screenshotAlt}
-                    fill
-                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 50vw, 568px"
-                    className="project-screenshot-image"
-                  />
-                ) : (
-                  <div className="project-preview-pending">
-                    <GlobeIcon size={32} aria-hidden="true" />
-                    <strong>{project.name}</strong>
-                    <span>Screenshot coming soon</span>
-                  </div>
-                )}
+                <Image
+                  src={project.screenshot}
+                  alt={project.screenshotAlt}
+                  fill
+                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 50vw, 568px"
+                  className="project-screenshot-image"
+                />
               </div>
               <span className="project-open">
                 <ArrowUpRightIcon size={22} aria-hidden="true" />

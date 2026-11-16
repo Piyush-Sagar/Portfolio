@@ -636,20 +636,6 @@ h2 {
   object-fit: contain;
   background: #111815;
 }
-.project-preview-pending {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted-foreground);
-}
-.project-preview-pending strong {
-  color: var(--foreground);
-  font-size: 22px;
-}
-.project-preview-pending > span {
-  font-size: 14px;
-}
 .project-open {
   position: absolute;
   right: 16px;
