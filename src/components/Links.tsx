@@ -7,6 +7,18 @@ import {
 
 const projects = [
   {
+    name: "Gehna Photo Studio",
+    category: "AI PHOTOGRAPHY",
+    role: "Full-stack development",
+    screenshot: undefined,
+    screenshotAlt: "",
+    description:
+      "Making studio-grade jewellery photography approachable. A full-stack AI platform powered by Hugging Face FLUX.2 that turns product photos into on-model imagery, with private galleries, image comparison, and WebP downloads.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Hugging Face"],
+    demo: "https://gehna-photo-studio.vercel.app/login",
+    github: "https://github.com/Piyush-Sagar/gehna-photo-studio",
+  },
+  {
     name: "API Tools",
     category: "DEVELOPER PLATFORM",
     role: "Frontend engineering",
@@ -46,6 +58,35 @@ const projects = [
     github: undefined,
   },
 ];
+
+function GehnaPreview() {
+  return (
+    <div className="project-visual gehna-visual" aria-hidden="true">
+      <div className="gehna-card">
+        <div className="gehna-wordmark">
+          Gehna <span>Photo.</span>
+        </div>
+        <span className="gehna-eyebrow">YOUR OWN JEWELLERY STUDIO</span>
+        <div className="gehna-headline">
+          A new perspective
+          <br />
+          <em>on your favourite pieces.</em>
+        </div>
+        <p className="gehna-copy">
+          Turn a jewellery photo into a model portrait or product photograph
+          with your own Hugging Face API key.
+        </p>
+        <span className="gehna-cta">
+          Sign in to your studio{" "}
+          <ArrowUpRightIcon size={13} aria-hidden="true" />
+        </span>
+      </div>
+      <span className="visual-caption">
+        PRIVATE GALLERY · HUGGING FACE FLUX.2
+      </span>
+    </div>
+  );
+}
 
 export default function Links() {
   return (
@@ -87,15 +128,19 @@ export default function Links() {
               className="project-visual-link"
               aria-label={`Visit ${project.name} live site (opens in a new tab)`}
             >
-              <div className="project-visual project-screenshot">
-                <Image
-                  src={project.screenshot}
-                  alt={project.screenshotAlt}
-                  fill
-                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 50vw, 568px"
-                  className="project-screenshot-image"
-                />
-              </div>
+              {project.screenshot ? (
+                <div className="project-visual project-screenshot">
+                  <Image
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    fill
+                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 50vw, 568px"
+                    className="project-screenshot-image"
+                  />
+                </div>
+              ) : (
+                <GehnaPreview />
+              )}
               <span className="project-open">
                 <ArrowUpRightIcon size={22} aria-hidden="true" />
               </span>

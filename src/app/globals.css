@@ -660,8 +660,75 @@ h2 {
   transform: translateY(0);
 }
 .project-visual-link:hover .api-window,
-.project-visual-link:hover .events-window {
+.project-visual-link:hover .events-window,
+.project-visual-link:hover .gehna-card {
   transform: translateY(-5px);
+}
+.gehna-visual {
+  background: #f4f1e8;
+  border: 1px solid var(--border);
+  color: #1f201d;
+}
+.gehna-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  background: #fffefa;
+  border: 1px solid #e3decb;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px #5c542514;
+  padding: 26px 28px;
+  text-align: left;
+  transition: transform 250ms ease;
+}
+.gehna-wordmark {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1f201d;
+  margin-bottom: 18px;
+}
+.gehna-wordmark span {
+  color: #72682b;
+}
+.gehna-eyebrow {
+  display: block;
+  font:
+    8px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.14em;
+  color: #6b6859;
+  margin-bottom: 8px;
+}
+.gehna-headline {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #1f201d;
+}
+.gehna-headline em {
+  color: #72682b;
+  font-style: italic;
+}
+.gehna-copy {
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.55;
+  color: #5c5a50;
+}
+.gehna-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 7px 13px;
+  border-radius: 4px;
+  background: #72682b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
 }
 .api-visual {
   background: #dfe7e1;
@@ -1882,6 +1949,16 @@ h2 {
   }
   .events-preview-title {
     font-size: 23px;
+  }
+  .gehna-card {
+    padding: 20px;
+  }
+  .gehna-wordmark {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .gehna-headline {
+    font-size: 20px;
   }
   .event-ticket-art {
     width: 70px;
